@@ -66,3 +66,66 @@ body { overflow: hidden; background: #f5f7f6; }
   .agent-prompts { gap: 4px; }
   .agent-prompts button { padding-inline: 7px; }
 }
+
+/* Compact, horizontally draggable shortcuts below the travel assistant */
+.home .home-categories {
+  width: calc(100% + 2 * var(--gutter));
+  max-width: none;
+  margin-inline: calc(-1 * var(--gutter));
+  margin-top: var(--s2);
+}
+.home-categories .category-track {
+  padding: var(--s3) var(--gutter);
+  gap: var(--s2);
+}
+.home-categories .category-chip {
+  flex: 1 0 auto;
+  height: 40px;
+  padding-inline: var(--s2);
+  border-radius: var(--r-full);
+  gap: var(--s1);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  background: linear-gradient(#fff, #fcfbfa);
+  box-shadow: inset 0 0 0 1px #211b1510, inset 0 2px 1px white,
+              0 2px 1px #211b1512, var(--shadow-default);
+}
+.home-categories .category-chip[data-selected=true],
+.home-categories .category-chip:active {
+  background: #eeeceb;
+  box-shadow: inset 0 2px 4px #211b1521, inset 0 0 0 1px #211b150a;
+}
+.category-chip:not([data-category=directory])::before {
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  background: center / contain no-repeat;
+}
+@container (min-width: 388px) {
+  .category-chip:not([data-category=directory])::before { flex-basis: 20px; height: 20px; }
+}
+@container (max-width: 367px) {
+  .home-categories .category-track { gap: var(--s1); }
+  .home-categories .category-chip { padding-inline: var(--s1); font-size: 13px; }
+}
+@media (hover: hover) {
+  .category-chip[data-selected=false]:hover { background: var(--quiet); box-shadow: var(--shadow-raised); }
+}
+.panel > .shortcuts { padding-block: var(--s2) var(--s4); }
+.category-activities .row img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
+.category-activities .row:nth-child(-n + 2) img { object-position: 84% center; }
+.category-hotels > p { margin-bottom: var(--s2); }
+.category-chip[data-category="stay"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22w%22%3E%3Cstop%20stop-color%3D%22%23bcb3a5%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23fff8ec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbc8be%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x2%3D%22.5%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23756b65%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23272628%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22%23484344%22%20d%3D%22M6%2012h4v10H6z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M5%2021%2029%2012v24H5z%22%2F%3E%3Cpath%20fill%3D%22%23979596%22%20d%3D%22m29%2012%206%203v21h-6z%22%2F%3E%3Cpath%20fill%3D%22url(%23r)%22%20d%3D%22M2%2019%2031%207l7%204-1%203-7-2L3%2023z%22%2F%3E%3Cpath%20fill%3D%22%23373638%22%20d%3D%22M5%2035h31v2H5zM12%2036V22h10v14z%22%2F%3E%3Cpath%20fill%3D%22%23cf3542%22%20d%3D%22M14%2036V24h6v12z%22%2F%3E%3Ccircle%20cx%3D%2218.4%22%20cy%3D%2230%22%20r%3D%22.9%22%20fill%3D%22%23ffe08d%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%226%22%20rx%3D%221%22%20fill%3D%22%23446270%22%2F%3E%3C%2Fsvg%3E");
+}
+.category-chip[data-category="hotelMap"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23805520%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23ffde7d%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23b68029%22%2F%3E%3Cstop%20offset%3D%22.83%22%20stop-color%3D%22%23fbe18c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2375511c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22%23373739%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2235%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2235%22%20r%3D%223.5%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%225%22%20r%3D%223%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M6%2030V20a14%2014%200%200%201%2028%200v10%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%223.4%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2221%22%20width%3D%2213%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%23966441%22%2F%3E%3Cpath%20d%3D%22M16%2016v-2h7v2%22%20stroke%3D%22%236e502f%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2216%22%20width%3D%2213%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23bf3934%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%229%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%23476674%22%2F%3E%3Cpath%20d%3D%22M13%2022v7m6-7v7m6-8v8%22%20stroke%3D%22%23fdca72%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2228%22%20width%3D%2234%22%20height%3D%225%22%20rx%3D%222%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2228%22%20width%3D%2232%22%20height%3D%222.5%22%20rx%3D%221%22%20fill%3D%22%2347453b%22%2F%3E%3C%2Fsvg%3E");
+}
+.category-chip[data-category="activities"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22red%22%20cx%3D%22.36%22%20cy%3D%22.28%22%20r%3D%22.72%22%3E%3Cstop%20stop-color%3D%22%23ff9275%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23f54d3f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2388183a%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22sun%22%3E%3Cstop%20stop-color%3D%22%23ea6b18%22%2F%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23ffdb68%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d75a14%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22m15%2027%202%206h6l2-6%22%20stroke%3D%22%238a542e%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M16%2029C11%2025%206%2020%206%2014a14%2012%200%200%201%2028%200c0%206-5%2011-10%2015z%22%20fill%3D%22url(%23red)%22%2F%3E%3Cpath%20d%3D%22M18%2029C11%2017%2012%202%2020%202s9%2015%202%2027%22%20fill%3D%22url(%23sun)%22%2F%3E%3Cpath%20d%3D%22M20%202C7%204%208%2019%2016%2028%207%2018%206%204%2020%202zm0%200c13%202%2012%2017%204%2026C33%2018%2034%204%2020%202%22%20fill%3D%22%23ffb052%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2232%22%20width%3D%2210%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22url(%23sun)%22%2F%3E%3Cpath%20d%3D%22M15%2033h10m-9%204h8%22%20stroke%3D%22%2381512a%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E");
+}
+.category-chip[data-category="services"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%3E%3Cstop%20stop-color%3D%22%231e2530%22%2F%3E%3Cstop%20offset%3D%22.22%22%20stop-color%3D%22%23566677%22%2F%3E%3Cstop%20offset%3D%22.44%22%20stop-color%3D%22%23e2eaed%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23687481%22%2F%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%2320242b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23626a76%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22b%22%20cx%3D%22.35%22%20cy%3D%22.25%22%20r%3D%22.72%22%3E%3Cstop%20stop-color%3D%22%23f5fafc%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%2389959c%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23344353%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23131d25%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2218%22%20y%3D%229%22%20width%3D%224%22%20height%3D%227%22%20fill%3D%22%23495562%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M5%2028a15%2015%200%200%201%2030%200%22%20fill%3D%22url(%23b)%22%2F%3E%3Cpath%20d%3D%22M9%2022q6-12%2019-5%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%225%22%20rx%3D%222%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M5%2029h30l4%205H1z%22%20fill%3D%22%2322262a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2233%22%20width%3D%2238%22%20height%3D%222.5%22%20rx%3D%221%22%20fill%3D%22url(%23m)%22%2F%3E%3C%2Fsvg%3E");
+}
